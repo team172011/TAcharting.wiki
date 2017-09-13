@@ -1,16 +1,16 @@
 # Welcome to the ta4j-charting wiki!
 
 ### How to create a chart indicator fast?
-Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/mdeverdelhan/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) :<br>
+Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/mdeverdelhan/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
+For example add the green colored (`Color.GREEN`) VolumenIndicator (`New VolumenIndicator(yourSeries)`) as subplot (`true`) in the default categorie (`DEFAULT`) with display name Volume (`"Volume"`):<br>
 <br>
-_Add the green colored (`Color.GREEN`) VolumenIndicator (`New VolumenIndicator(yourSeries)`) as subplot (`true`) in the default categorie (`DEFAULT`)_<br>
 `
-TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); 
-chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), Color.GREEN,"myEMA Short (20)", true, TaTypes.categories.DEFAULT);
+TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); <br>
+chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), Color.GREEN,"Volume", true, TaTypes.categories.DEFAULT);
 `
 <br>
 ### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators)?
-Bollinger Bands, TaChartIndicator that need several indicators:<br>
+For example bollinger band**s** are ta4j indictors that need several indicators like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want an entry to plott all three lines at once, add indicators, colors and names at once in lists.:<br>
 `List<Indicator> indicatorList = new ArrayList<>();`<br>
 `List<Paint> colorList = new ArrayList<>();`<br>
 `List<String> namesList = new ArrayList<>();`<br>
