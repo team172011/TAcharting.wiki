@@ -5,7 +5,8 @@ Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](htt
 <br>
 _Add the green colored (`Color.GREEN`) VolumenIndicator (`New VolumenIndicator(yourSeries)`) as subplot (`true`) in the default categorie (`DEFAULT`)_<br>
 `
-TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); // create instance of ChartIndicatorBox chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), Color.GREEN,"myEMA Short (20)", true, TaTypes.categories.DEFAULT);
+TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); 
+chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), Color.GREEN,"myEMA Short (20)", true, TaTypes.categories.DEFAULT);
 `
 <br>
 ### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators)?
