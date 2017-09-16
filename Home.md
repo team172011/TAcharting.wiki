@@ -1,34 +1,65 @@
 # Welcome to the ta4j-charting wiki!
 
-### How to create a chart indicator fast?
-Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/mdeverdelhan/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
-For example add the green colored (`Color.GREEN`) VolumenIndicator (`New VolumenIndicator(yourSeries)`) as subplot (`true`) in the default categorie (`DEFAULT`) with display name Volume (`"Volume"`):<br>
+### How to create fast a chart indicator?
+Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
+For exampamle add fast an VolumeIndicator to your chart and initialize all ![standard indicators](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators):<br>
 <br>
-`
-TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); <br>
-chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), Color.GREEN,"Volume", true, TaTypes.categories.DEFAULT);
-`
-<br>
+
+```
+// At first you have to create an instance of the TaChartIndicatorBox 
+TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); 
+
+// than you can add your indicator to that box
+chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
+
+// you can also add all standard indicators to the chart
+chartIndicatorBox.initAllIndicators(series)
+
+// finally plot your series with indicator
+TaChart taChartPanel = new TaChart(series,chartIndicatorBox);
+taChartPanel.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+taChartPanel.setVisible(true);
+```
+
 ### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators)?
-For example bollinger band**s** are ta4j indictors that need several indicators like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want an entry to plott all three lines at once, add indicators, colors and names at once in lists.:<br>
-`List<Indicator> indicatorList = new ArrayList<>();`<br>
-`List<Paint> colorList = new ArrayList<>();`<br>
-`List<String> namesList = new ArrayList<>();`<br>
-`StandardDeviationIndicator standardDeviation = new StandardDeviationIndicator(closePriceIndicator, 20);`<br>
-`BollingerBandsMiddleIndicator bbm = new BollingerBandsMiddleIndicator(closePriceIndicator);`<br>
-`BollingerBandsUpperIndicator bbu = new BollingerBandsUpperIndicator(bbm, standardDeviation);`<br>
-`BollingerBandsLowerIndicator bbl = new BollingerBandsLowerIndicator(bbm, standardDeviation);`<br>
-`indicatorList.add(bbm);`<br>
-`indicatorList.add(bbu);`<br>
-`indicatorList.add(bbl);`<br>
-`colorList.add(Color.YELLOW);`<br>
-`colorList.add(Color.BLUE);`<br>
-`colorList.add(Color.BLUE);`<br>
-`namesList.add("Middle Band");`<br>
-`namesList.add("Upper Band");`<br>
-`namesList.add("Lower Band");`<br>
-`// this way you can also plot a strategy (take a look at the Example.java)`<br>
-`addChartIndicator(indicatorList,colorList,namesList,"Bollinger Bands (20, 2)",false, TaTypes.categories.BOLLINGER);`<br>
+For example **bollinger bands** are ta4j-indictors that need several indicators like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want an entry to plot all three lines at once, add indicators, names, renderer object, sub plot flag and category to the indicatorBox:<br>
+```
+// you can load parameters from a properties file and initialize with them the ta4j-indicators
+String[] bbData = parameter.getParametersFor("bollingerBands_1","20,2"); 
+StandardDeviationIndicator standardDeviation = new StandardDeviationIndicator(closePriceIndicator, Integer.parseInt(bbData[0]));
+BollingerBandsMiddleIndicator bbm = new BollingerBandsMiddleIndicator(closePriceIndicator);
+BollingerBandsUpperIndicator bbu = new BollingerBandsUpperIndicator(bbm, standardDeviation,Decimal.valueOf(bbData[1]));
+BollingerBandsLowerIndicator bbl = new BollingerBandsLowerIndicator(bbm, standardDeviation,Decimal.valueOf(bbData[1]));
+
+// Initialize a list for all indicators 
+List<Indicator> indicatorList = new ArrayList<>();
+indicatorList.add(bbm);
+indicatorList.add(bbu);
+indicatorList.add(bbl);
+
+// Give them names
+List<String> namesList = new ArrayList<>();
+namesList.add("Middle Band");
+namesList.add("Upper Band");
+namesList.add("Lower Band");
+
+// With XYLineAndShapeRenderer you can define the color, type, size and so on for each ta4j-indicator
+XYLineAndShapeRenderer bbRenderer = new XYLineAndShapeRenderer();
+bbRenderer.setSeriesPaint(0, Color.YELLOW);
+bbRenderer.setSeriesStroke(0, TaTypes.DOT_DOT_LINE);
+bbRenderer.setSeriesShape(0, TaTypes.shape_none );
+bbRenderer.setSeriesPaint(1, Color.BLUE);
+bbRenderer.setSeriesStroke(1,TaTypes.DOT_DOT_LINE);
+bbRenderer.setSeriesShape(1, TaTypes.shape_none );
+bbRenderer.setSeriesPaint(2, Color.BLUE);
+bbRenderer.setSeriesStroke(2, TaTypes.DOT_DOT_LINE);
+bbRenderer.setSeriesShape(2, TaTypes.shape_none );
+
+// add the indicator to the box by giving the indicatorList, tha namesList, the name for menu entry, the renderer, flag if
+// it should be a sub plot and the category for the menu
+indicatorBox.addChartIndicator(indicatorList,namesList,"myBollinger Bands "+bbData[0]+" "+bbData[1], bbRenderer, false,
+                TaTypes.categories.BOLLINGER);
+```
 
 ![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_strategy.png)
 
@@ -42,10 +73,10 @@ TaChart taChartPanel = new TaChart(series,chartIndicatorBox);
 taChartPanel.setVisible(true)
 `
 
-You can also initialize the chartIndicatorBox with standard indicators by calling (change parameters in class):
+You can also just initialize the chartIndicatorBox with standard indicators by calling:
 
 `
-chartIndicatorBox.initAllIndicators(series); // add all ta4j indicators to the box,
+chartIndicatorBox.initAllIndicators(series); // add all ta4j indicators to the box
 `
 ![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_graph.png)
 
