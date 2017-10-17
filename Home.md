@@ -10,7 +10,7 @@ For exampamle add fast an VolumeIndicator to your chart and initialize all ![sta
 TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); 
 
 // than you can add your indicator to that box
-chartIndicatorBox.addChartIndicator(new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
+chartIndicatorBox.addChartIndicator("id_1",new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
 
 // you can also add all standard indicators to the chart
 chartIndicatorBox.initAllIndicators(series)
@@ -25,11 +25,13 @@ taChartPanel.setVisible(true);
 For example **bollinger bands** are ta4j-indictors that need several indicators like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want an entry to plot all three lines at once, add indicators, names, renderer object, sub plot flag and category to the indicatorBox:<br>
 ```
 // you can load parameters from a properties file and initialize with them the ta4j-indicators
-String[] bbData = parameter.getParametersFor("bollingerBands_1","20,2"); 
-StandardDeviationIndicator standardDeviation = new StandardDeviationIndicator(closePriceIndicator, Integer.parseInt(bbData[0]));
+String timeFrame= parameter.getParameter("bollingerBands_1","Time Frame");
+String sd = parameter.getParamter("bollingerBands_1", "Standard Deviation");
+
+StandardDeviationIndicator standardDeviation = new StandardDeviationIndicator(closePriceIndicator, Integer.parseInt(sd));
 BollingerBandsMiddleIndicator bbm = new BollingerBandsMiddleIndicator(closePriceIndicator);
-BollingerBandsUpperIndicator bbu = new BollingerBandsUpperIndicator(bbm, standardDeviation,Decimal.valueOf(bbData[1]));
-BollingerBandsLowerIndicator bbl = new BollingerBandsLowerIndicator(bbm, standardDeviation,Decimal.valueOf(bbData[1]));
+BollingerBandsUpperIndicator bbu = new BollingerBandsUpperIndicator(bbm, standardDeviation,Decimal.valueOf(timeFrame));
+BollingerBandsLowerIndicator bbl = new BollingerBandsLowerIndicator(bbm, standardDeviation,Decimal.valueOf(timeFrame));
 
 // Initialize a list for all indicators 
 List<Indicator> indicatorList = new ArrayList<>();
@@ -57,8 +59,7 @@ bbRenderer.setSeriesShape(2, TaTypes.shape_none );
 
 // add the indicator to the box by giving the indicatorList, tha namesList, the name for menu entry, the renderer, flag if
 // it should be a sub plot and the category for the menu
-indicatorBox.addChartIndicator(indicatorList,namesList,"myBollinger Bands "+bbData[0]+" "+bbData[1], bbRenderer, false,
-                TaTypes.categories.BOLLINGER);
+indicatorBox.addChartIndicator("BollingerBands_1",indicatorList,namesList,String.format("Bollinger Bands (%s, %s)", sd, timeFrame), bbRenderer, false, IndicatorParameters.TaCategory.BOLLINGER);
 ```
 
 ![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_strategy.png)
@@ -76,16 +77,24 @@ taChartPanel.setVisible(true)
 You can also just initialize the chartIndicatorBox with standard indicators by calling:
 
 `
-chartIndicatorBox.initAllIndicators(series); // add all ta4j indicators to the box
+chartIndicatorBox.initAllIndicators(series); // add all ta4j indicators from properties file to the box
 `
 ![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_graph.png)
 
 And plot your TradingRecord
+```
+// run the strategies and add strategies
+TimeSeriesManager manager = new TimeSeriesManager(series);
+TradingRecord record = manager.run(strategyLong);
+TradingRecord record2 = manager.run(strategyShort, Order.OrderType.SELL);
+chartIndicatorBox.addTradingRecord("My Record Long", record);
+chartIndicatorBox.addTradingRecord("My Record Short", record2);
 
-`TimeSeriesManager manager = new TimeSeriesManager(series); // run a strategy`<br>
-`TradingRecord record = manager.run(strategy);`<br>
-`TaChart taChartPanel = new TaChart(series,record,chartIndicatorBox);`<br>
-`taChartPanel.setVisible(true);`<br>
+//plot series, trading record and other indicators
+TaChart taChartPanel = new TaChart(series,chartIndicatorBox);
+taChartPanel.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+taChartPanel.setVisible(true);
+```
 
 ![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_trading_record.png)
 
