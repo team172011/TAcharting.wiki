@@ -1,8 +1,8 @@
 # Welcome to the ta4j-charting wiki!
 
 ### How to create fast a chart indicator?
-Instantiatie a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
-For exampamle add fast an VolumeIndicator to your chart and initialize all ![standard indicators](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators):<br>
+Instantiate a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
+For example add fast an `VolumeIndicator` to your chart and initialize all ![standard indicators](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators):<br>
 <br>
 
 ```
@@ -12,19 +12,19 @@ TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox();
 // than you can add your indicator to that box
 chartIndicatorBox.addChartIndicator("id_1",new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
 
-// you can also add all standard indicators to the chart
+// you can also add all standard indicators to the chart (for the plotted TimeSeries series)
 chartIndicatorBox.initAllIndicators(series)
 
 // finally plot your series with indicator
-TaChart taChartPanel = new TaChart(series,chartIndicatorBox);
+TaChart taChartPanel = new TaChart(series, chartIndicatorBox);
 taChartPanel.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 taChartPanel.setVisible(true);
 ```
 
 ### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators)?
-For example **bollinger bands** are ta4j-indictors that need several indicators like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want an entry to plot all three lines at once, add indicators, names, renderer object, sub plot flag and category to the indicatorBox:<br>
+For example **bollinger bands** are indicators that need several indicators in ta4j, like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want a menu entry to plot all three lines at once, add indicators, names, renderer object, flag (if sobplot) and category to the indicatorBox:<br>
 ```
-// you can load parameters from a properties file and initialize with them the ta4j-indicators
+// you can load parameters from a properties file and initialize with it the ta4j-indicators
 String timeFrame= parameter.getParameter("bollingerBands_1","Time Frame");
 String sd = parameter.getParamter("bollingerBands_1", "Standard Deviation");
 
