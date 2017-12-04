@@ -62,7 +62,7 @@ bbRenderer.setSeriesShape(2, TaTypes.shape_none );
 indicatorBox.addChartIndicator("BollingerBands_1",indicatorList,namesList,String.format("Bollinger Bands (%s, %s)", sd, timeFrame), bbRenderer, false, IndicatorParameters.TaCategory.BOLLINGER);
 ```
 
-![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_strategy.png)
+![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/main/java/data/screenshots/show_strategy.png)
 
 
 ### And Than?
@@ -79,7 +79,7 @@ You can also just initialize the chartIndicatorBox with standard indicators by c
 `
 chartIndicatorBox.initAllIndicators(series); // add all ta4j indicators from properties file to the box
 `
-![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_graph.png)
+![Settings](https://github.com/team172011/ta4j-charting/blob/master/src/main/java/data/screenshots/IndicatorSettings.PNG)
 
 And plot your TradingRecord
 ```
@@ -96,6 +96,6 @@ taChartPanel.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 taChartPanel.setVisible(true);
 ```
 
-![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/data/screenshots/show_trading_record.png)
+![TradingRecord](https://github.com/team172011/ta4j-charting/blob/master/src/main/java/data/screenshots/plotRecord.png)
 
 Take a look at the [Example.java](https://github.com/team172011/ta4j-charting/blob/master/src/example/Example.java) file for more information.
