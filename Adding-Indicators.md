@@ -1,4 +1,4 @@
-For further information take a look at the [program structure]() and how to [start the application]() 
+For further information take a look at the [program structure]() and how to [start the application](https://github.com/team172011/ta4j-charting/wiki/Starting-the-application) 
 
 ### How to create fast a chart indicator?
 Instantiate a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
