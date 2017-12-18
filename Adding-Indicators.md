@@ -1,3 +1,5 @@
+For further information take a look at the [program structure]() and how to [start the application]() 
+
 ### How to create fast a chart indicator?
 Instantiate a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
 For example add fast an `VolumeIndicator` to your chart and initialize all other indicators that are in the xml file:<br>
