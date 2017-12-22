@@ -6,27 +6,19 @@ For example add fast an `VolumeIndicator` to your chart and initialize all other
 <br>
 
 ```
-// At first you have to create an instance of the TaChartIndicatorBox 
-TaChartIndicatorBox chartIndicatorBox = new TaChartIndicatorBox(); 
+// At first you have to create an instance of the TaChartIndicatorBox (you also need a TimeSeries object)
+ChartIndicatorBox chartIndicatorBox = new ChartIndicatorBox(); 
 
 // than you can add your indicator to that box
-chartIndicatorBox.addChartIndicator("id_1",new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
-
-// you can also add all standard indicators to the chart (for the plotted TimeSeries series)
-chartIndicatorBox.initAllIndicators(series)
-
-// finally plot your series with indicator
-TaChart taChartPanel = new TaChart(series, chartIndicatorBox);
-taChartPanel.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-taChartPanel.setVisible(true);
+chartIndicatorBox.addChartIndicator("id1",new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
 ```
 
-### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators)?
+### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators, with custom names and style)?
 For example **bollinger bands** are indicators that need several indicators in ta4j, like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want a menu entry to plot all three lines at once, add indicators, names, renderer object, flag (if sobplot) and category to the indicatorBox:<br>
 ```
 // you can load parameters from a properties file and initialize with it the ta4j-indicators
 String timeFrame= parameter.getParameter("bollingerBands_1","Time Frame");
-String sd = parameter.getParamter("bollingerBands_1", "Standard Deviation");
+String sd = parameter.getParamter("bollingerBands1", "Standard Deviation");
 
 StandardDeviationIndicator standardDeviation = new StandardDeviationIndicator(closePriceIndicator, Integer.parseInt(sd));
 BollingerBandsMiddleIndicator bbm = new BollingerBandsMiddleIndicator(closePriceIndicator);
@@ -59,5 +51,5 @@ bbRenderer.setSeriesShape(2, TaTypes.shape_none );
 
 // add the indicator to the box by giving the indicatorList, tha namesList, the name for menu entry, the renderer, flag if
 // it should be a sub plot and the category for the menu
-indicatorBox.addChartIndicator("BollingerBands_1",indicatorList,namesList,String.format("Bollinger Bands (%s, %s)", sd, timeFrame), bbRenderer, false, IndicatorParameters.TaCategory.BOLLINGER);
+indicatorBox.addChartIndicator("BollingerBands1",indicatorList,namesList,String.format("Bollinger Bands (%s, %s)", sd, timeFrame), bbRenderer, false, IndicatorParameters.TaCategory.BOLLINGER);
 ```
