@@ -1,13 +1,13 @@
 (in progress...) <br>
 Take a look at the [program structure](https://github.com/team172011/ta4j-charting/wiki/Programm-structure) for further informations.
 - This application uses JavaFX. That means one has to extend from the `Application` class and has to call the static `Application.launch(AllpicationExtendingClass.class)` function. 
-- At this point the `AbstractProgram` class should facilitate the JavaFx handling. For example you could let your programm extend the `AbstractProgram` class and override the `createIndicatorBox(TimeSeries series)` function:
+- At this point the `AbstractProgram` class should facilitate the JavaFx handling. For example you could let your programm extend the `AbstractProgram` class and override the `createIndicatorBox()` function:
 
 ```java
 public class ApplicationExtendingClass extends AbstractProgram{
 
- @Override
-    public ChartIndicatorBox createIndicatorBox(TimeSeries series) {
+    @Override
+    public ChartIndicatorBox createIndicatorBox() {
     // create ChartIndicatorBox, add indicators, etc...
     return MyChartIndicatorBox
     }
