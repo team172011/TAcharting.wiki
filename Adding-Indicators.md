@@ -1,11 +1,11 @@
 For further information take a look at the [program structure](https://github.com/team172011/ta4j-charting/wiki/Programm-structure) and how to [start the application](https://github.com/team172011/ta4j-charting/wiki/Starting-the-application) 
 
-### How to create fast a chart indicator?
+## How to create fast a chart indicator?
 Instantiate a `TaChartIndicatorBox` and add the wanted [Indicator<Decimal>](https://github.com/ta4j/ta4j/tree/master/ta4j/src/main/java/eu/verdelhan/ta4j/indicators) <br>
 For example add fast an `VolumeIndicator` to your chart and initialize all other indicators that are in the xml file:<br>
 <br>
 
-```
+```java
 // At first you have to create an instance of the TaChartIndicatorBox (you also need a TimeSeries object)
 ChartIndicatorBox chartIndicatorBox = new ChartIndicatorBox(); 
 
@@ -13,9 +13,9 @@ ChartIndicatorBox chartIndicatorBox = new ChartIndicatorBox();
 chartIndicatorBox.addChartIndicator("id1",new VolumeIndicator(series), "myVolume", true, TaTypes.categories.DEFAULT);
 ```
 
-### How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators, with custom names and style)?
+## How to create detailed a chart indicator (e.g. that consists of several ta4j-indicators, with custom names and style)?
 For example **bollinger bands** are indicators that need several indicators in ta4j, like **upper bollinger band**, **lower bollinger band** and **middle bollinger band**. If you want a menu entry to plot all three lines at once, add indicators, names, renderer object, flag (if sobplot) and category to the indicatorBox:<br>
-```
+```java
 // you can load parameters from a properties file and initialize with it the ta4j-indicators
 String timeFrame= parameter.getParameter("bollingerBands_1","Time Frame");
 String sd = parameter.getParamter("bollingerBands1", "Standard Deviation");
