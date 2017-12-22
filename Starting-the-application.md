@@ -18,7 +18,7 @@ In the next step you would call the `Application.launch(AllpicationExtendingClas
 public class Example {
 
     /**
-     * launch the Application that extends the
+     * launch the Application that extends the AbstractProgram
      * @param args command line arguments
      */
     public static void main(String[] args){
