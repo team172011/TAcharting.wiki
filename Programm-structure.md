@@ -1,4 +1,4 @@
-This application is written in Java and uses the [ta4j](https://github.com/ta4j/ta4j)-lib for indicator calculations, trading records and strategies. [JFreeChart](https://github.com/jfree/jfreechart) is the underlying charting application. For the GUI elements I have chosen JavaFX (earlier versions used swing).
+This application is written in Java 8 and uses the [ta4j](https://github.com/ta4j/ta4j)-lib for indicator calculations, trading records and strategies. [JFreeChart](https://github.com/jfree/jfreechart) is the underlying charting application. For the GUI elements I have chosen JavaFX (earlier versions used swing).
 
 There are four main classes:
 - [`TaChart`](https://github.com/team172011/ta4j-charting/blob/master/src/main/java/chart/TaChart.java)
