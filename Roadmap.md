@@ -7,3 +7,5 @@
     - Read Excel files
     - Connect to Yahoo Financial service api
     - Connect Interactive Brokers api
+4. Enable the possibility to use indicators on other indiators
+    - At the moment the underlying data for an indicator is determined in source code and cannot be changed via runtime. The user should be able to change it, e.g. switch from EMA based on close price to EMA based on open price or another indicator
