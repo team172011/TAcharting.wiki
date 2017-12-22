@@ -42,8 +42,8 @@ public class ExampleProgramm extends AbstractProgramm {
      * of this class
      */
     @Override
-    public ChartIndicatorBox createIndicatorBox(TimeSeries series) {
-
+    public ChartIndicatorBox createIndicatorBox() {
+        TimeSeries series = Loader.getMinuteTimeSeries(file, "fb");
         // define indicators
         ClosePriceIndicator cp = new ClosePriceIndicator(series);
         EMAIndicator ema20 = new EMAIndicator(cp,20);
