@@ -2,7 +2,7 @@
     - `CrosshairOverlayFX` makes the application very slow (with swing there was no such performance loss)
 - [x] Support several `TimeSeries`
     - The user should be able to switch between different Symbols/TimeSeries that can be added to the application via 3.
-3. Add API support for `TimeSeries` generation
+- [ ] Add API support for `TimeSeries` generation
     - [x] Read CSV files
     - [x] Read Excel files
     - [x] Connect to Yahoo Financial service api
@@ -10,3 +10,6 @@
     - [ ] Connect Interactive Brokers api
 - [ ] Enable the possibility to use indicators on other indiators or to switch the underlying base data
     - At the moment the underlying data for an indicator is determined in source code and cannot be changed via runtime. The user should be able to change it, e.g. switch from EMA based on close price to EMA based on open price or another indicator
+- [ ] set up oss nexus project and sync to maven central
+- [ ] add a table overview with symbol, close, indicator1, indicator2, indicator3 that can be customized
+- [ ] let the StackPane of the chart be able to drag and drop
